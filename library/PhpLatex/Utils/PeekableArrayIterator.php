@@ -17,47 +17,48 @@ class PhpLatex_Utils_PeekableArrayIterator
         reset($this->_array);
     }
 
-    public function current()
+    public function current(): mixed
     {
         return current($this->_array);
     }
 
-    public function key()
+    public function key(): mixed
     {
         return key($this->_array);
     }
 
-    public function next()
+    public function next(): void
     {
-        return next($this->_array);
+        next($this->_array);
     }
 
-    public function rewind()
+    public function rewind(): void
     {
-        return reset($this->_array);
+        reset($this->_array);
     }
 
-    public function valid()
+    public function valid(): bool
     {
         return key($this->_array) !== null;
     }
 
-    public function count()
+    public function count(): int
     {
         return count($this->_array);
     }
 
-    public function offsetExists($offset)
+    public function offsetExists(mixed $offset): bool
     {
         return isset($this->_array[$offset]);
     }
 
-    public function offsetGet($offset)
+    public function offsetGet(mixed $offset): mixed
     {
         return isset($this->_array[$offset]) ? $this->_array[$offset] : null;
     }
 
-    public function offsetSet($offset, $value) {
+    public function offsetSet($offset, $value): void
+    {
         if (is_null($offset)) {
             $this->_array[] = $value;
         } else {
@@ -65,22 +66,22 @@ class PhpLatex_Utils_PeekableArrayIterator
         }
     }
 
-    public function offsetUnset($offset)
+    public function offsetUnset(mixed $offset): void
     {
         unset($this->_array[$offset]);
     }
 
-    public function __isset($offset)
+    public function __isset(mixed $offset): bool
     {
         return $this->offsetExists($offset);
     }
 
-    public function __unset($offset)
+    public function __unset(mixed $offset): void
     {
-        $this->_offsetUnset($offset);
+        $this->offsetUnset($offset);
     }
 
-    public function peek()
+    public function peek(): mixed
     {
         if ($this->valid()) {
             $value = next($this->_array);
@@ -90,7 +91,7 @@ class PhpLatex_Utils_PeekableArrayIterator
         return false;
     }
 
-    public function hasNext()
+    public function hasNext(): bool
     {
         if ($this->valid()) {
             next($this->_array);
